@@ -1,0 +1,172 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "45aa0f116d71b95dafb5808293bcac06",
+    "entities": [
+      {
+        "tableName": "film_rolls",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rollId` TEXT NOT NULL, `rollNumber` INTEGER NOT NULL, `filmStock` TEXT NOT NULL, `shotCount` INTEGER NOT NULL, `maxShots` INTEGER NOT NULL, `status` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `sealedAt` INTEGER, `unlockTimestamp` INTEGER, `frameStyle` TEXT NOT NULL, PRIMARY KEY(`rollId`))",
+        "fields": [
+          {
+            "fieldPath": "rollId",
+            "columnName": "rollId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rollNumber",
+            "columnName": "rollNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "filmStock",
+            "columnName": "filmStock",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shotCount",
+            "columnName": "shotCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxShots",
+            "columnName": "maxShots",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sealedAt",
+            "columnName": "sealedAt",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "unlockTimestamp",
+            "columnName": "unlockTimestamp",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "frameStyle",
+            "columnName": "frameStyle",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "rollId"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "film_photos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`photoId` TEXT NOT NULL, `rollId` TEXT NOT NULL, `shotNumber` INTEGER NOT NULL, `filePath` TEXT NOT NULL, `capturedAt` INTEGER NOT NULL, `burstMetadataJson` TEXT, `selectedBurstIndex` INTEGER NOT NULL, `wasBurstMerged` INTEGER NOT NULL, PRIMARY KEY(`photoId`), FOREIGN KEY(`rollId`) REFERENCES `film_rolls`(`rollId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "photoId",
+            "columnName": "photoId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rollId",
+            "columnName": "rollId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shotNumber",
+            "columnName": "shotNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "filePath",
+            "columnName": "filePath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedAt",
+            "columnName": "capturedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "burstMetadataJson",
+            "columnName": "burstMetadataJson",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "selectedBurstIndex",
+            "columnName": "selectedBurstIndex",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wasBurstMerged",
+            "columnName": "wasBurstMerged",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "photoId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_film_photos_rollId",
+            "unique": false,
+            "columnNames": [
+              "rollId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_film_photos_rollId` ON `${TABLE_NAME}` (`rollId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "film_rolls",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "rollId"
+            ],
+            "referencedColumns": [
+              "rollId"
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '45aa0f116d71b95dafb5808293bcac06')"
+    ]
+  }
+}
